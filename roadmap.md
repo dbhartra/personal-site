@@ -56,12 +56,13 @@ When continuing this project in a new session, follow these rules:
 - Configured and verified HTTP security headers via `public/_headers` (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), reviewed Cloudflare DDoS/WAF basics, and updated `.gitignore` for Workers secret hygiene (`.dev.vars`, `.wrangler/`).
 - **Done when:** Live site is accessible from mobile and other devices with verified security headers.
 
-### [ ] Phase 4: SEO Foundations  ← **START HERE NEXT**
-- Semantic HTML audit, SSG/SSR verification, `<head>` meta tags, canonical URL, Open Graph / social cards, `robots.txt`, `sitemap.xml`, and JSON-LD `Person` structured data (targeted at ranking for `"Dev Bhartra"`).
-- Set up Google Search Console and submit sitemap.
+### [x] Phase 4: SEO Foundations
+- Audited SSG build output (`dist/index.html`) for clean semantic HTML with zero client JS.
+- Configured `site` in `astro.config.mjs` (`https://personal-site.bhartra-d.workers.dev`), added `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph & Twitter/X tags, `public/robots.txt`, `@astrojs/sitemap` (`sitemap-index.xml`), and JSON-LD `Person` structured data (`jobTitle` + `sameAs` links).
+- Validated structured data, verified `*.workers.dev` URL-prefix property in Google Search Console, and submitted `sitemap-index.xml`.
 - **Done when:** Rich results / structured data validate cleanly and site is submitted for indexing.
 
-### [ ] Phase 5: Analytics & User Telemetry
+### [ ] Phase 5: Analytics & User Telemetry  ← **START HERE NEXT**
 - Implement hybrid tracking: privacy-friendly/product analytics (e.g., PostHog / Cloudflare Web Analytics) + custom client-side instrumentation (time on page, scroll depth, section visibility via `IntersectionObserver`, outbound link clicks).
 - Learn tradeoffs around ad blockers, privacy, and data accuracy.
 - **Done when:** Live visits and custom section-engagement events appear in the analytics dashboard.
