@@ -1,12 +1,43 @@
 ---
 const name = "Dev Bhartra";
+const title = `${name} — AI Software Engineer`;
+const description = "Personal website of Dev Bhartra, an AI software engineer.";
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name,
+  url: canonicalURL.href,
+  jobTitle: "Software Engineer",
+  sameAs: [
+    "https://github.com/devbhartra",
+    "https://www.linkedin.com/in/dev-bhartra/",
+    "https://x.com/devb183",
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{name}</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={name} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body>
     <main>
