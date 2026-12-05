@@ -62,12 +62,13 @@ When continuing this project in a new session, follow these rules:
 - Validated structured data, verified `*.workers.dev` URL-prefix property in Google Search Console, and submitted `sitemap-index.xml`.
 - **Done when:** Rich results / structured data validate cleanly and site is submitted for indexing.
 
-### [ ] Phase 5: Analytics & User Telemetry  ← **START HERE NEXT**
-- Implement hybrid tracking: privacy-friendly/product analytics (e.g., PostHog / Cloudflare Web Analytics) + custom client-side instrumentation (time on page, scroll depth, section visibility via `IntersectionObserver`, outbound link clicks).
-- Learn tradeoffs around ad blockers, privacy, and data accuracy.
+### [x] Phase 5: Analytics & User Telemetry
+- Implemented bundled, cookieless `posthog-js` (`persistence: 'memory'`, `person_profiles: 'identified_only'`, `disable_external_dependency_loading: true`) in `src/scripts/analytics.ts` with custom client-side telemetry: `section_viewed` (`IntersectionObserver`), `scroll_depth` (25/50/75/100% passive `rAF` listener), `time_on_page` (`visibilitychange` + `sendBeacon`), and `outbound_link_clicked` (event delegation + `sendBeacon`).
+- Added self-exclusion guard (`?ignore_me=1` device opt-out + `localhost` skip unless `?analytics_debug=1`), kept `script-src 'self'` strictly intact while adding only PostHog's US ingest/config origins to `connect-src` in `public/_headers`, and enabled Wrangler PR previews (`"previews": {}` in `wrangler.jsonc`).
+- Observed real-world ad-blocker (uBlock Origin) tradeoffs and verified live production events in PostHog Activity.
 - **Done when:** Live visits and custom section-engagement events appear in the analytics dashboard.
 
-### [ ] Phase 6: Real Content & Continuous Deployment Loop
+### [ ] Phase 6: Real Content & Continuous Deployment Loop  ← **START HERE NEXT**
 - Add real personal info, experience, and projects (e.g., from LinkedIn) as clean, structured content.
 - Exercise the full CD workflow: feature branch → commit → PR → Cloudflare Preview URL → merge to `main` → live production deploy.
 - **Done when:** Real content is live via automated Cloudflare preview & production deploys.
