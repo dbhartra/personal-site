@@ -41,9 +41,35 @@ const personJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body>
-    <main>
-      <h1>Hi, my name is {name}.</h1>
-    </main>
+        <main>
+          <section data-track-section="intro">
+            <h1>Hi, my name is {name}.</h1>
+            <p>AI Software Engineer.</p>
+          </section>
+
+          <section data-track-section="about">
+            <h2>About</h2>
+            <p>More details coming in Phase 6.</p>
+          </section>
+
+          <section data-track-section="projects">
+            <h2>Projects</h2>
+            <p>Selected work coming in Phase 6.</p>
+          </section>
+
+          <section data-track-section="links">
+            <h2>Links</h2>
+            <ul>
+              <li><a href="https://github.com/devbhartra" target="_blank" rel="noopener noreferrer" data-track-link="GitHub">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/dev-bhartra/" target="_blank" rel="noopener noreferrer" data-track-link="LinkedIn">LinkedIn</a></li>
+              <li><a href="https://x.com/devb183" target="_blank" rel="noopener noreferrer" data-track-link="X">X</a></li>
+            </ul>
+          </section>
+        </main>
+    <script>
+      import { initAnalytics } from "../scripts/analytics";
+      initAnalytics();
+    </script>
   </body>
 </html>
 <style>
@@ -56,5 +82,9 @@ const personJsonLd = {
   main {
     max-width: 40rem;
     margin: 0 auto;
+  }
+  section {
+    min-height: 45vh;
+    padding: 2rem 0;
   }
 </style>
