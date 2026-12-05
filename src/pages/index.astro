@@ -1,4 +1,6 @@
 ---
+import Layout from '../layouts/Layout.astro';
+
 const name = "Dev Bhartra";
 const title = `${name} — AI Software Engineer`;
 const description = "Personal website of Dev Bhartra, an AI software engineer.";
@@ -16,15 +18,8 @@ const personJsonLd = {
   ],
 };
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+<Layout {title} {description} {canonicalURL}>
+  <Fragment slot="head">
     <meta name="google-site-verification" content="LpvvytAQnOa9qYA_LCfbimOJbMdoylVXLtYR_S1_d_s" />
 
     <!-- Open Graph -->
@@ -39,15 +34,14 @@ const personJsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
-  </head>
-  <body>
-    <main>
-      <h1>Hi, my name is {name}.</h1>
-    </main>
-  </body>
-</html>
+  </Fragment>
+
+  <main>
+    <h1>Hi, my name is {name}.</h1>
+  </main>
+</Layout>
 <style>
-  body {
+  :global(body) {
     font-family: system-ui, -apple-system, sans-serif;
     line-height: 1.5;
     margin: 0;
