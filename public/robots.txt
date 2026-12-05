@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://personal-site.bhartra-d.workers.dev/sitemap-index.xml
+Sitemap: https://devbhartra.dev/sitemap-index.xml

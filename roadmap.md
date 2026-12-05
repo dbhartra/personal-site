@@ -28,8 +28,8 @@ When continuing this project in a new session, follow these rules:
 - **Remote:** `git@github.com:dbhartra/personal-site.git` (`main` branch)
 - **Stack:** **Astro + TypeScript**
   - *Why:* Zero client JS by default (fast mobile loads & strong Core Web Vitals), pure static HTML for SEO, first-class Cloudflare Workers adapter, hybrid rendering when we add server-side APIs (Strava, Steam, AI), and islands architecture so we only ship JS where needed.
-- **Hosting:** **Cloudflare Workers (Static Assets)** via Git integration (`wrangler.jsonc`), live at `https://personal-site.bhartra-d.workers.dev`.
-- **Domain:** Using `*.workers.dev` for now; plan to buy/attach a custom domain (e.g., `devbhartra.com` / `.dev`) later for SEO and zone-level Cloudflare WAF/TLS.
+- **Hosting:** **Cloudflare Workers (Static Assets)** via Git integration (`wrangler.jsonc`), live at `https://devbhartra.dev` (with `www.devbhartra.dev` → `https://devbhartra.dev` 301 redirect).
+- **Domain:** `devbhartra.dev` registered and managed on Cloudflare.
 - **Analytics:** Hybrid approach — a real analytics platform (e.g., PostHog / Cloudflare Web Analytics) + custom event instrumentation built ourselves.
 
 ---
