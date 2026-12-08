@@ -114,7 +114,7 @@ function trackSectionVisibility(): void {
         observer.unobserve(el);
       }
     },
-    { threshold: 0.5 } // Trigger once >= 50% of the section is visible.
+    { threshold: 0.15 } // Trigger once >= 50% of the section is visible.
   );
 
   sections.forEach((section) => observer.observe(section));

@@ -1,19 +1,27 @@
 ---
-const name = "Dev Bhartra";
-const title = `${name} — AI Software Engineer`;
-const description = "Personal website of Dev Bhartra, an AI software engineer.";
+import { profile } from "../data/profile";
+
+const title = `${profile.name} — ${profile.headline}`;
+const description = profile.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name,
+  name: profile.name,
   url: canonicalURL.href,
-  jobTitle: "Software Engineer",
-  sameAs: [
-    "https://github.com/devbhartra",
-    "https://www.linkedin.com/in/dev-bhartra/",
-    "https://x.com/devb183",
-  ],
+  jobTitle: profile.jobTitle,
+  worksFor: {
+    "@type": "Organization",
+    name: "Tesla",
+  },
+  alumniOf: profile.education.map((edu) => ({
+    "@type": "CollegeOrUniversity",
+    name: edu.school,
+  })),
+  sameAs: profile.links
+    .filter((link) => link.external)
+    .map((link) => link.href),
 };
 ---
 <!doctype html>
@@ -32,7 +40,7 @@ const personJsonLd = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={name} />
+    <meta property="og:site_name" content={profile.name} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary" />
@@ -41,50 +49,173 @@ const personJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body>
-        <main>
-          <section data-track-section="intro">
-            <h1>Hi, my name is {name}.</h1>
-            <p>AI Software Engineer.</p>
-          </section>
+    <main>
+      <header data-track-section="intro">
+        <h1>{profile.name}</h1>
+        <p class="subtitle">{profile.headline} · {profile.location}</p>
+        <nav aria-label="Page sections">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#links">Links</a>
+        </nav>
+      </header>
 
-          <section data-track-section="about">
-            <h2>About</h2>
-            <p>More details coming in Phase 6.</p>
-          </section>
+      <section id="about" data-track-section="about">
+        <h2>About</h2>
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="meta"><strong>Focus areas:</strong> {profile.skills.join(" · ")}</p>
+      </section>
 
-          <section data-track-section="projects">
-            <h2>Projects</h2>
-            <p>Selected work coming in Phase 6.</p>
-          </section>
+      <section id="experience" data-track-section="experience">
+        <h2>Experience</h2>
+        {profile.experience.map((item) => (
+          <article class="entry">
+            <h3>{item.company}</h3>
+            {item.roles.map((role) => (
+              <div class="role">
+                <p class="role-header">
+                  <strong>{role.title}</strong>
+                  <span class="meta"> · {role.period} · {role.location}</span>
+                </p>
+                <ul>
+                  {role.highlights.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))}
+          </article>
+        ))}
+      </section>
 
-          <section data-track-section="links">
-            <h2>Links</h2>
-            <ul>
-              <li><a href="https://github.com/devbhartra" target="_blank" rel="noopener noreferrer" data-track-link="GitHub">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/dev-bhartra/" target="_blank" rel="noopener noreferrer" data-track-link="LinkedIn">LinkedIn</a></li>
-              <li><a href="https://x.com/devb183" target="_blank" rel="noopener noreferrer" data-track-link="X">X</a></li>
-            </ul>
-          </section>
-        </main>
+      <section id="projects" data-track-section="projects">
+        <h2>Projects</h2>
+        {profile.projects.map((project) => (
+          <article class="entry">
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            <p class="meta">{project.tech.join(" · ")}</p>
+            {(project.url || project.repo) && (
+              <p class="project-links">
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-link={`Project: ${project.name} (Live)`}
+                  >
+                    Live
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-link={`Project: ${project.name} (Repo)`}
+                  >
+                    Source
+                  </a>
+                )}
+              </p>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section id="education" data-track-section="education">
+        <h2>Education</h2>
+        <ul>
+          {profile.education.map((edu) => (
+            <li>
+              <strong>{edu.school}</strong> — {edu.degree}
+              <span class="meta"> ({edu.period})</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="links" data-track-section="links">
+        <h2>Links</h2>
+        <ul>
+          {profile.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                data-track-link={link.label}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
     <script>
       import { initAnalytics } from "../scripts/analytics";
       initAnalytics();
     </script>
   </body>
 </html>
+
 <style>
   body {
     font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
     margin: 0;
-    padding: 2rem 1.25rem;
+    padding: 2rem 1.25rem 4rem;
+    color: #111;
   }
   main {
-    max-width: 40rem;
+    max-width: 42rem;
     margin: 0 auto;
   }
+  header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  h1 {
+    margin: 0 0 0.25rem;
+  }
+  .subtitle,
+  .meta {
+    color: #555;
+    font-size: 0.95rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
   section {
-    min-height: 45vh;
-    padding: 2rem 0;
+    padding: 2rem 0 0.5rem;
+  }
+  h2 {
+    margin: 0 0 0.75rem;
+  }
+  h3 {
+    margin: 0 0 0.25rem;
+  }
+  .entry {
+    margin-bottom: 1.5rem;
+  }
+  .role {
+    margin-bottom: 0.75rem;
+  }
+  .role-header {
+    margin: 0.25rem 0;
+  }
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+  ul {
+    margin: 0.25rem 0 0.5rem;
+    padding-left: 1.25rem;
   }
 </style>
