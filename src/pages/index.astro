@@ -1,6 +1,11 @@
 ---
 import { profile } from "../data/profile";
 
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource/ibm-plex-mono/400.css";
+import "../styles/global.css";
+
 const title = `${profile.name} — ${profile.headline}`;
 const description = profile.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -24,6 +29,7 @@ const personJsonLd = {
     .map((link) => link.href),
 };
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -33,7 +39,10 @@ const personJsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="google-site-verification" content="LpvvytAQnOa9qYA_LCfbimOJbMdoylVXLtYR_S1_d_s" />
+    <meta
+      name="google-site-verification"
+      content="LpvvytAQnOa9qYA_LCfbimOJbMdoylVXLtYR_S1_d_s"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -46,112 +55,207 @@ const personJsonLd = {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personJsonLd)}
+    />
   </head>
   <body>
-    <main>
-      <header data-track-section="intro">
-        <h1>{profile.name}</h1>
-        <p class="subtitle">{profile.headline} · {profile.location}</p>
-        <nav aria-label="Page sections">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#education">Education</a>
-          <a href="#links">Links</a>
-        </nav>
-      </header>
+    <main class="page">
+      <header class="site-header" data-track-section="intro">
+        <div class="hero">
+          <h1>{profile.name}</h1>
+          <p class="subtitle">
+            {profile.headline}
+            <span class="sep" aria-hidden="true">
+              ·
+            </span>
+            {profile.location}
+          </p>
+        </div>
 
-      <section id="about" data-track-section="about">
-        <h2>About</h2>
-        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-        <p class="meta"><strong>Focus areas:</strong> {profile.skills.join(" · ")}</p>
-      </section>
-
-      <section id="experience" data-track-section="experience">
-        <h2>Experience</h2>
-        {profile.experience.map((item) => (
-          <article class="entry">
-            <h3>{item.company}</h3>
-            {item.roles.map((role) => (
-              <div class="role">
-                <p class="role-header">
-                  <strong>{role.title}</strong>
-                  <span class="meta"> · {role.period} · {role.location}</span>
-                </p>
-                <ul>
-                  {role.highlights.map((point) => <li>{point}</li>)}
-                </ul>
-              </div>
-            ))}
-          </article>
-        ))}
-      </section>
-
-      <section id="projects" data-track-section="projects">
-        <h2>Projects</h2>
-        {profile.projects.map((project) => (
-          <article class="entry">
-            <h3>{project.name}</h3>
-            <p>{project.summary}</p>
-            <p class="meta">{project.tech.join(" · ")}</p>
-            {(project.url || project.repo) && (
-              <p class="project-links">
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-link={`Project: ${project.name} (Live)`}
-                  >
-                    Live
-                  </a>
-                )}
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-link={`Project: ${project.name} (Repo)`}
-                  >
-                    Source
-                  </a>
-                )}
-              </p>
-            )}
-          </article>
-        ))}
-      </section>
-
-      <section id="education" data-track-section="education">
-        <h2>Education</h2>
-        <ul>
-          {profile.education.map((edu) => (
-            <li>
-              <strong>{edu.school}</strong> — {edu.degree}
-              <span class="meta"> ({edu.period})</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="links" data-track-section="links">
-        <h2>Links</h2>
-        <ul>
+        <ul class="contact-links" aria-label="Contact and profiles">
           {profile.links.map((link) => (
             <li>
               <a
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                data-track-link={link.label}
+                data-track-link={`${link.label} (Header)`}
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
+
+        <nav class="section-nav" aria-label="Page sections">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+        </nav>
+      </header>
+
+      <section id="about" class="page-section" data-track-section="about">
+        <div class="section-label">
+          <h2>About</h2>
+          <span class="section-index" aria-hidden="true">
+            01
+          </span>
+        </div>
+        <div class="section-body">
+          {profile.about.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <div class="skills-block">
+            <p class="skills-heading">Focus areas</p>
+            <ul class="skills-list">
+              {profile.skills.map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
+
+      <section
+        id="experience"
+        class="page-section"
+        data-track-section="experience"
+      >
+        <div class="section-label">
+          <h2>Experience</h2>
+          <span class="section-index" aria-hidden="true">
+            02
+          </span>
+        </div>
+        <div class="section-body">
+          {profile.experience.map((item) => (
+            <article class="company">
+              <div class="company-header">
+                <h3>{item.company}</h3>
+                {item.roles.length > 1 && (
+                  <span class="mono-meta">{item.roles.length} roles</span>
+                )}
+              </div>
+
+              <div class={item.roles.length > 1 ? "roles-rail" : "roles-list"}>
+                {item.roles.map((role, index) => (
+                  <div
+                    class:list={[
+                      "role",
+                      { "is-current": item.roles.length > 1 && index === 0 },
+                    ]}
+                  >
+                    <div class="role-top">
+                      <p class="role-title">{role.title}</p>
+                      <p class="role-meta">
+                        {role.period} · {role.location}
+                      </p>
+                    </div>
+                    <ul class="role-highlights">
+                      {role.highlights.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" class="page-section" data-track-section="projects">
+        <div class="section-label">
+          <h2>Projects</h2>
+          <span class="section-index" aria-hidden="true">
+            03
+          </span>
+        </div>
+        <div class="section-body">
+          {profile.projects.map((project) => (
+            <article class="project-row">
+              <div class="project-header">
+                <h3>{project.name}</h3>
+                {(project.url || project.repo) && (
+                  <div class="project-links">
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-link={`Project: ${project.name} (Live)`}
+                      >
+                        Live
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-link={`Project: ${project.name} (Repo)`}
+                      >
+                        Source
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+              <p class="project-summary">{project.summary}</p>
+              <p class="mono-meta">{project.tech.join(" · ")}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="education"
+        class="page-section"
+        data-track-section="education"
+      >
+        <div class="section-label">
+          <h2>Education</h2>
+          <span class="section-index" aria-hidden="true">
+            04
+          </span>
+        </div>
+        <div class="section-body">
+          <ul class="edu-list">
+            {profile.education.map((edu) => (
+              <li class="edu-item">
+                <div>
+                  <p class="edu-school">{edu.school}</p>
+                  <p class="edu-degree">{edu.degree}</p>
+                </div>
+                <p class="mono-meta">{edu.period}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer id="links" class="site-footer" data-track-section="links">
+        <p class="footer-note">
+          {profile.name} · {profile.location}
+        </p>
+        <ul class="contact-links" aria-label="Footer links">
+          {profile.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                data-track-link={`${link.label} (Footer)`}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </footer>
     </main>
 
     <script>
@@ -162,60 +266,344 @@ const personJsonLd = {
 </html>
 
 <style>
-  body {
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    margin: 0;
-    padding: 2rem 1.25rem 4rem;
-    color: #111;
-  }
-  main {
-    max-width: 42rem;
+  .page {
+    max-width: var(--page-max);
     margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
   }
-  header {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid #e5e5e5;
+
+  /* Header & Above-the-fold Hero */
+  .site-header {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
   }
-  h1 {
-    margin: 0 0 0.25rem;
+
+  .subtitle {
+    margin: 0.5rem 0 0;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
   }
-  .subtitle,
-  .meta {
-    color: #555;
-    font-size: 0.95rem;
+
+  .sep {
+    margin: 0 0.35rem;
+    opacity: 0.55;
   }
-  nav {
+
+  .contact-links {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .contact-links a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-weight: 500;
+  }
+
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    transition: color 140ms ease;
+  }
+
+  .section-nav a:hover {
+    color: var(--ink);
+    opacity: 1;
+  }
+
+  /* Swiss Sections */
+  .page-section {
+    padding: 2.25rem 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-index,
+  .mono-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+
+  .section-body {
+    min-width: 0;
+  }
+
+  /* Skills / Focus Areas */
+  .skills-block {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .skills-heading {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 0 0 0.65rem;
+  }
+
+  .skills-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skills-list li {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  /* Experience & Progression Rail */
+  .company {
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .company:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .company-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 1rem;
-    margin-top: 1rem;
+    margin-bottom: 0.85rem;
   }
-  section {
-    padding: 2rem 0 0.5rem;
+
+  .roles-rail {
+    position: relative;
+    margin-left: 0.35rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--border);
   }
-  h2 {
-    margin: 0 0 0.75rem;
-  }
-  h3 {
-    margin: 0 0 0.25rem;
-  }
-  .entry {
+
+  .roles-rail .role {
+    position: relative;
     margin-bottom: 1.5rem;
   }
-  .role {
-    margin-bottom: 0.75rem;
+
+  .roles-rail .role:last-child,
+  .roles-list .role:last-child {
+    margin-bottom: 0;
   }
-  .role-header {
-    margin: 0.25rem 0;
+
+  .roles-rail .role::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.25rem - 5px);
+    top: 0.45rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--border);
+    border: 2px solid var(--bg);
   }
+
+  .roles-rail .role.is-current::before {
+    background-color: var(--accent);
+  }
+
+  .role-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .role-title {
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .role-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .role-highlights {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-muted);
+  }
+
+  .role-highlights li {
+    margin-bottom: 0.35rem;
+  }
+
+  .role-highlights li:last-child {
+    margin-bottom: 0;
+  }
+
+  .role-highlights li::marker {
+    color: var(--border);
+  }
+
+  /* Projects */
+  .project-row {
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-row:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .project-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.4rem;
+  }
+
   .project-links {
     display: flex;
     gap: 1rem;
-    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
   }
-  ul {
-    margin: 0.25rem 0 0.5rem;
-    padding-left: 1.25rem;
+
+  .project-summary {
+    color: var(--ink-muted);
+    margin: 0 0 0.6rem;
+  }
+
+  /* Education */
+  .edu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .edu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .edu-school {
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .edu-degree {
+    color: var(--ink-muted);
+    margin: 0.1rem 0 0;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-note {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .site-footer .contact-links {
+    margin-top: 0;
+  }
+
+  /* Tablet+ (inline dates & footer) */
+  @media (min-width: 640px) {
+    .role-top,
+    .edu-item {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* Desktop (Swiss 2-column editorial grid) */
+  @media (min-width: 768px) {
+    .page {
+      padding: 4.5rem 2rem 6rem;
+    }
+
+    .page-section {
+      display: grid;
+      grid-template-columns: var(--rail-width) 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 3rem 0;
+    }
+
+    .section-label {
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0;
+      position: sticky;
+      top: 2rem;
+    }
   }
 </style>

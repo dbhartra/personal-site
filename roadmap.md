@@ -74,10 +74,12 @@ When continuing this project in a new session, follow these rules:
 - Exercised the full CD workflow: `feat/phase-6-real-content` branch → commit → PR #3 → Cloudflare Workers Preview URL verification → squash merge to `main` → live production deploy verified at `https://devbhartra.dev` with HTTP/2 200 and full security headers intact.
 - **Done when:** Real content is live via automated Cloudflare preview & production deploys.
 
-### [ ] Phase 7: Intentional Visual Design & Recruiter UX  ← **START HERE NEXT**
-- Develop a deliberate visual direction step by step (typography, spacing, color palette, hierarchy, mobile-first layout)—no generic AI/shadcn clichés.
-- Optimize for recruiter scannability while keeping personality and fun.
+### [x] Phase 7: Intentional Visual Design & Recruiter UX
+- Implemented an Editorial / Swiss Print design system in `src/styles/global.css` and `src/pages/index.astro` using vanilla CSS custom properties, Warm Paper + Editorial Vermilion palette, and automatic dark mode via `prefers-color-scheme`.
+- Self-hosted `Newsreader` (serif), `Source Sans 3` (sans), and `IBM Plex Mono` (mono) via `@fontsource` to keep `font-src 'self'` CSP strict with zero third-party font requests.
+- Improved recruiter UX with above-the-fold contact links, a mobile-first layout expanding to a sticky Swiss 2-column desktop grid, and a vertical career progression rail for multi-role Tesla experience.
 - **Done when:** Cohesive, mobile-first, recruiter-ready design is live.
+
 
 ### [ ] Phase 8: Live Personal Data Integrations
 - Add Cloudflare Pages Functions / Workers with caching to safely integrate free-tier APIs (Strava, Steam/SteamDB, etc.) without exposing API keys or hitting rate limits.
