@@ -68,12 +68,13 @@ When continuing this project in a new session, follow these rules:
 - Observed real-world ad-blocker (uBlock Origin) tradeoffs and verified live production events in PostHog Activity.
 - **Done when:** Live visits and custom section-engagement events appear in the analytics dashboard.
 
-### [ ] Phase 6: Real Content & Continuous Deployment Loop  ← **START HERE NEXT**
-- Add real personal info, experience, and projects (e.g., from LinkedIn) as clean, structured content.
-- Exercise the full CD workflow: feature branch → commit → PR → Cloudflare Preview URL → merge to `main` → live production deploy.
+### [x] Phase 6: Real Content & Continuous Deployment Loop
+- Created typed content module `src/data/profile.ts` with real personal bio, skills, Tesla/Northeastern/Blinkit/Rakuten/CCBD experience, curated projects, education, and links (dedicated work email `dbhartra@gmail.com`).
+- Wired `src/pages/index.astro` to render semantic HTML5 sections and enriched `Person` JSON-LD (`worksFor`, `alumniOf`, `sameAs`) from `profile.ts`, and lowered `IntersectionObserver` threshold (`0.15`) in `src/scripts/analytics.ts` for tall mobile sections.
+- Exercised the full CD workflow: `feat/phase-6-real-content` branch → commit → PR #3 → Cloudflare Workers Preview URL verification → squash merge to `main` → live production deploy verified at `https://devbhartra.dev` with HTTP/2 200 and full security headers intact.
 - **Done when:** Real content is live via automated Cloudflare preview & production deploys.
 
-### [ ] Phase 7: Intentional Visual Design & Recruiter UX
+### [ ] Phase 7: Intentional Visual Design & Recruiter UX  ← **START HERE NEXT**
 - Develop a deliberate visual direction step by step (typography, spacing, color palette, hierarchy, mobile-first layout)—no generic AI/shadcn clichés.
 - Optimize for recruiter scannability while keeping personality and fun.
 - **Done when:** Cohesive, mobile-first, recruiter-ready design is live.
