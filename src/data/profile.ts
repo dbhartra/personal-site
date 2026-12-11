@@ -32,14 +32,14 @@ export interface SocialLink {
 
 export const profile = {
   name: "Dev Bhartra",
-  headline: "Applied Agentic AI @ Tesla",
-  jobTitle: "Senior Data Engineer",
+  headline: "AI @ Tesla",
+  jobTitle: "Sr. Engineer",
   location: "San Francisco Bay Area",
   description:
-    "Dev Bhartra — Senior Data Engineer at Tesla building applied agentic AI infrastructure, full-stack applications, and large-scale data pipelines.",
+    "Dev Bhartra — Senior Engineer at Tesla building agentic AI infrastructure, full-stack applications, and large-scale data pipelines.",
   about: [
-    "I'm a Senior Data Engineer at Tesla in the San Francisco Bay Area, specializing in end-to-end applied agentic AI infrastructure, full-stack software engineering, and large-scale data pipelines.",
-    "I hold an M.S. in Computer Science from Northeastern University (Khoury College) and a B.Tech. in Computer Science from PES University, with published international conference research and hands-on experience across Python, TypeScript, React, Next.js, Java, SQL, and ML systems.",
+    "I'm a Senior Engineer at Tesla in the San Francisco Bay Area, specializing in end-to-end applied agentic AI infrastructure, full-stack software applications, and large-scale data pipelines.",
+    "I hold an Masters in Computer Science from Northeastern University (Khoury College) and a Bachelors in Computer Science from PES University, with published international conference research and hands-on experience across Python, TypeScript, React, Next.js, Java, SQL, and ML systems.",
   ],
   skills: [
     "Agentic Workflows",
@@ -64,7 +64,7 @@ export const profile = {
           ],
         },
         {
-          title: "Data Engineer 2",
+          title: "Data Engineer II",
           period: "Jun 2024 – Aug 2026",
           location: "San Francisco Bay Area",
           highlights: [

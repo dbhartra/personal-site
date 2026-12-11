@@ -12,7 +12,7 @@ Build a personal portfolio website from the ground up as a hands-on software eng
 ## Working Style & Collaboration Rules
 When continuing this project in a new session, follow these rules:
 
-1. **Hands-on, step-by-step learning:** Do **not** build the final product in one shot. Walk Dev through terminal commands and code changes one step at a time, explaining the *why* behind each decision.
+1. **Hands-on, step-by-step learning (fast iteration):** Do **not** build the entire roadmap in one shot, and iterate quickly by making the code edits directly once we align on a step—while still walking Dev through *what* changed, *why* each decision was made, and what to watch out for.
 2. **Karpathy Guidelines:**
    - **Think before coding:** State assumptions explicitly, ask clarifying questions when ambiguous, and present tradeoffs before picking an approach.
    - **Simplicity first:** Write the minimum code needed for the current phase—no speculative abstractions, premature libraries, or unrequested polish.
@@ -81,11 +81,21 @@ When continuing this project in a new session, follow these rules:
 - **Done when:** Cohesive, mobile-first, recruiter-ready design is live.
 
 
-### [ ] Phase 8: Live Personal Data Integrations
+### [x] Phase 7.5: Tactile Editorial Hero & Mechanical Flip Clock
+- Imported Newsreader's true optical italic (`@fontsource-variable/newsreader/wght-italic.css`) and added an architectural dot-grid + faint warm ambient wash (`body::before`) plus `prefers-reduced-motion`-safe `fade-up` entrance motion in `src/styles/global.css`.
+- Upgraded `<header>` in `src/pages/index.astro` with a clean editorial masthead (bare monospace role label + custom zero-dependency 3D split-flap `FlipClock.astro` showing live San Francisco time, pausing automatically when the tab is hidden), oversized upright + italic Newsreader display headline, tactile Primary/Secondary CTA buttons, and a 3-column hairline-bordered "At a Glance" recruiter strip—preserving all `data-track-*` PostHog telemetry hooks and strict CSP.
+- **Done when:** Verified in Firefox (mobile + desktop, light + dark), production build passes, and shipped to Cloudflare Workers via PR.
+
+### [ ] Phase 8: Interactive Playground (`/fun`)
+- Add a dedicated `/fun` route (`src/pages/fun.astro`) linked from a button on the homepage, keeping `/` completely isolated (0 bytes added to homepage JS/CSS, SEO & mobile Core Web Vitals untouched).
+- Go all-out with creative interactive animations, 3D/WebGL components, and playful experiments—using Astro's per-page bundling and `client:visible` islands while respecting strict CSP (`script-src 'self'`), graceful WebGL fallbacks, and `prefers-reduced-motion`.
+- **Done when:** `/fun` is live with interactive 3D/animated experiments while `/` maintains zero bundle/CWV regression.
+
+### [ ] Phase 9: Live Personal Data Integrations
 - Add Cloudflare Pages Functions / Workers with caching to safely integrate free-tier APIs (Strava, Steam/SteamDB, etc.) without exposing API keys or hitting rate limits.
 - **Done when:** Live personal data renders reliably on the site with server-side caching.
 
-### [ ] Phase 9: AI Features
+### [ ] Phase 10: AI Features
 - Build an AI feature fitting an AI developer's portfolio (e.g., grounded Q&A over work/projects or an interactive demo).
 - Add rate limiting, cost guardrails, and prompt-injection defenses.
 - **Done when:** AI feature is live, responsive on mobile, and protected against abuse.
