@@ -1,7 +1,9 @@
 ---
 import { profile } from "../data/profile";
+import FlipClock from "../components/FlipClock.astro";
 
 import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource-variable/source-sans-3";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/global.css";
@@ -9,6 +11,8 @@ import "../styles/global.css";
 const title = `${profile.name} — ${profile.headline}`;
 const description = profile.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const emailLink = profile.links.find((link) => !link.external);
+const socialLinks = profile.links.filter((link) => link.external);
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -63,33 +67,63 @@ const personJsonLd = {
   <body>
     <main class="page">
       <header class="site-header" data-track-section="intro">
-        <div class="hero">
-          <h1>{profile.name}</h1>
-          <p class="subtitle">
-            {profile.headline}
-            <span class="sep" aria-hidden="true">
-              ·
-            </span>
-            {profile.location}
+        <div class="masthead reveal" style="--delay: 0ms">
+          <span class="masthead-role">{profile.headline}</span>
+          <FlipClock label="SF" timeZone="America/Los_Angeles" />
+        </div>
+
+        <div class="hero reveal" style="--delay: 70ms">
+          <h1 class="hero-title">
+            {profile.name}.<br />
+            Solving problems with <em>AI</em> &amp; data.
+          </h1>
+          <p class="hero-lead">
+            {profile.jobTitle} at Tesla — I build enterprise AI agents, full-stack
+            applications, and large-scale data pipelines.
           </p>
         </div>
 
-        <ul class="contact-links" aria-label="Contact and profiles">
-          {profile.links.map((link) => (
-            <li>
+        <div class="hero-actions reveal" style="--delay: 140ms" role="group" aria-label="Contact and profiles">
+          {emailLink && (
+            <a
+              class="btn btn-primary"
+              href={emailLink.href}
+              data-track-link={`${emailLink.label} (Header)`}
+            >
+              Get in touch <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+          <div class="btn-secondary-group">
+            {socialLinks.map((link) => (
               <a
+                class="btn btn-secondary"
                 href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-track-link={`${link.label} (Header)`}
               >
                 {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
 
-        <nav class="section-nav" aria-label="Page sections">
+        <dl class="glance-strip reveal" style="--delay: 210ms" aria-label="At a glance">
+          <div class="glance-item">
+            <dt>Currently</dt>
+            <dd>{profile.jobTitle} @ Tesla</dd>
+          </div>
+          <div class="glance-item">
+            <dt>Focus</dt>
+            <dd>Agentic AI & Full-Stack Software</dd>
+          </div>
+          <div class="glance-item">
+            <dt>Education</dt>
+            <dd>M.S. CS, Northeastern University</dd>
+          </div>
+        </dl>
+
+        <nav class="section-nav reveal" style="--delay: 260ms" aria-label="Page sections">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
@@ -274,19 +308,158 @@ const personJsonLd = {
 
   /* Header & Above-the-fold Hero */
   .site-header {
-    padding-bottom: 2rem;
+    padding-bottom: 1.75rem;
     border-bottom: 1px solid var(--border);
   }
 
-  .subtitle {
-    margin: 0.5rem 0 0;
-    font-size: 1.05rem;
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .masthead-role {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--ink-muted);
   }
 
-  .sep {
-    margin: 0 0.35rem;
-    opacity: 0.55;
+  .hero-title {
+    font-size: clamp(2.35rem, 6.2vw, 3.85rem);
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 1.15rem 0 0;
+    max-width: 38rem;
+    font-size: clamp(1.04rem, 2.2vw, 1.16rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .btn-secondary-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1.05rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      color 140ms ease;
+  }
+
+  .btn:hover {
+    opacity: 1;
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .btn-primary {
+    background-color: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-subtle);
+  }
+
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-secondary {
+    background-color: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--surface);
+    border-color: var(--ink-muted);
+    transform: translateY(-1px);
+  }
+
+  /* At a Glance Strip */
+  .glance-strip {
+    margin: 2.25rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .glance-item {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .glance-item:last-child {
+    border-bottom: none;
+  }
+
+  .glance-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 0 0 0.25rem;
+  }
+
+  .glance-item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
   }
 
   .contact-links {
@@ -308,9 +481,7 @@ const personJsonLd = {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    margin-top: 1.25rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--border);
+    margin-top: 0.9rem;
   }
 
   .section-nav a {
@@ -538,7 +709,7 @@ const personJsonLd = {
     border-bottom: none;
   }
 
-  .edu-school {
+  .edu-school {git checkout -b feat/phase-7-editorial-hero
     font-weight: 600;
     margin: 0;
   }
@@ -567,8 +738,27 @@ const personJsonLd = {
     margin-top: 0;
   }
 
-  /* Tablet+ (inline dates & footer) */
+  /* Tablet+ (inline dates, 3-col glance strip & footer) */
   @media (min-width: 640px) {
+    .glance-strip {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .glance-item {
+      padding: 1rem 1.25rem;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    .glance-item:first-child {
+      padding-left: 0;
+    }
+
+    .glance-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
     .role-top,
     .edu-item {
       flex-direction: row;
